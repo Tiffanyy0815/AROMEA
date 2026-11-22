@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import { useCart } from '../context/CartContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useCatalog } from '../context/CatalogContext.jsx';
+import { api } from '../api/client.js';
 import { useModal } from '../hooks/useModal.js';
 import { PAYMENT_METHODS } from '../data/site.js';
 import { formatPrice } from '../utils/format.js';
@@ -9,16 +11,52 @@ import { buildOrderUrl } from '../utils/whatsapp.js';
 import CartItem from './CartItem.jsx';
 
 export default function CartDrawer() {
-  const { lines, total, isOpen, closeCart } = useCart();
-  const { user } = useAuth();
+  const { lines, total, isOpen, closeCart, clear } = useCart();
+  const { user, token } = useAuth();
+  const { reload } = useCatalog();
   const [paymentMethod, setPaymentMethod] = useState(PAYMENT_METHODS[0].value);
+  const [guest, setGuest] = useState({ nombre: '', email: '' });
+  const [error, setError] = useState(null);
+  const [sending, setSending] = useState(false);
 
   useModal(isOpen, closeCart);
   if (!isOpen) return null;
 
-  const finalizar = () => {
-    if (lines.length === 0) return;
-    window.open(buildOrderUrl({ lines, total, paymentMethod, user }), '_blank', 'noopener');
+  const finalizar = async () => {
+    if (lines.length === 0 || sending) return;
+    if (!user && (!guest.nombre.trim() || !guest.email.trim())) {
+      setError('Indica tu nombre y correo, o inicia sesión.');
+      return;
+    }
+    setError(null);
+    setSending(true);
+    // La pestaña se abre ya (dentro del clic) para que el navegador no la bloquee;
+    // cuando el pedido se guarda, se le asigna la URL de WhatsApp.
+    const waTab = window.open('', '_blank');
+    if (waTab) waTab.opener = null;
+    try {
+      const pedido = await api('/pedidos', {
+        method: 'POST',
+        token,
+        body: {
+          items: lines.map((l) => ({ productoId: l.product.id, qty: l.qty })),
+          metodoPago: paymentMethod,
+          ...(user ? {} : { cliente: guest }),
+        },
+      });
+      const url = buildOrderUrl({ lines, total: pedido.total, paymentMethod, user: user ?? guest, numero: pedido.numero });
+      if (waTab) waTab.location.href = url;
+      else window.location.href = url;
+      clear();
+      reload(); // refresca el stock
+      closeCart();
+    } catch (err) {
+      waTab?.close();
+      setError(err.message);
+      if (err.status === 409) reload(); // stock cambiado: refrescar catálogo
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -57,17 +95,39 @@ export default function CartDrawer() {
               ))}
             </select>
 
+            {!user && lines.length > 0 && (
+              <div className="grid grid-cols-2 gap-2 mb-4">
+                <input
+                  aria-label="Tu nombre"
+                  placeholder="Tu nombre"
+                  value={guest.nombre}
+                  onChange={(e) => setGuest((g) => ({ ...g, nombre: e.target.value }))}
+                  className="border border-stone-300 bg-white p-2 text-xs focus:border-brand-black outline-none"
+                />
+                <input
+                  aria-label="Tu correo"
+                  type="email"
+                  placeholder="Tu correo"
+                  value={guest.email}
+                  onChange={(e) => setGuest((g) => ({ ...g, email: e.target.value }))}
+                  className="border border-stone-300 bg-white p-2 text-xs focus:border-brand-black outline-none"
+                />
+              </div>
+            )}
+
             <div className="flex justify-between text-base font-semibold text-stone-900 mb-4">
               <p>Subtotal</p>
               <p>{formatPrice(total)}</p>
             </div>
 
+            {error && <p role="alert" className="text-xs text-red-600 mb-3">{error}</p>}
+
             <button
               onClick={finalizar}
-              disabled={lines.length === 0}
+              disabled={lines.length === 0 || sending}
               className="w-full bg-brand-black text-white py-3 text-xs uppercase tracking-widest font-semibold hover:bg-stone-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              Finalizar Pedido vía WhatsApp
+              {sending ? 'Registrando pedido…' : 'Finalizar Pedido vía WhatsApp'}
             </button>
           </div>
         </div>

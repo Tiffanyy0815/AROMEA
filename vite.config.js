@@ -10,4 +10,10 @@ export default defineConfig({
       plugins: [tailwindcss(), autoprefixer()],
     },
   },
+  server: {
+    // Redirige las llamadas /api al backend de server/ (npm run dev dentro de server/)
+    proxy: {
+      '/api': 'http://localhost:4000',
+    },
+  },
 })

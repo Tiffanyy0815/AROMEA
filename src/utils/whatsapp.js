@@ -1,13 +1,13 @@
 import { SITE } from '../data/site.js';
 import { formatPrice } from './format.js';
 
-export function buildOrderUrl({ lines, total, paymentMethod, user }) {
+export function buildOrderUrl({ lines, total, paymentMethod, user, numero }) {
   const items = lines
     .map((l, i) => `${i + 1}. ${l.product.nombre} x${l.qty} - ${formatPrice(l.product.precio * l.qty)}`)
     .join('\n');
 
   const parts = [
-    '¡Hola! Quisiera realizar el siguiente pedido en AROMÉA:',
+    numero ? `¡Hola! Acabo de hacer el pedido #${numero} en AROMÉA:` : '¡Hola! Quisiera realizar el siguiente pedido en AROMÉA:',
     '',
     items,
     '',

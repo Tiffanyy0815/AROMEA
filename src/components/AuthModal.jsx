@@ -7,21 +7,31 @@ const inputClass = 'w-full border border-stone-300 p-2 text-sm focus:border-bran
 const labelClass = 'block text-xs uppercase tracking-widest font-semibold text-stone-700 mb-1';
 
 export default function AuthModal() {
-  const { user, isOpen, closeAuth, login, logout } = useAuth();
+  const { user, isOpen, closeAuth, login, register, logout } = useAuth();
   const [isRegistering, setIsRegistering] = useState(true);
   const [form, setForm] = useState({ nombre: '', email: '', password: '' });
+  const [error, setError] = useState(null);
+  const [sending, setSending] = useState(false);
 
   useModal(isOpen, closeAuth);
   if (!isOpen) return null;
 
   const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const nombre = isRegistering ? form.nombre.trim() || form.email.split('@')[0] : form.email.split('@')[0];
-    login({ nombre, email: form.email });
-    setForm({ nombre: '', email: '', password: '' }); // la contraseña no se guarda
-    closeAuth();
+    setError(null);
+    setSending(true);
+    try {
+      if (isRegistering) await register(form);
+      else await login({ email: form.email, password: form.password });
+      setForm({ nombre: '', email: '', password: '' });
+      closeAuth();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -56,7 +66,7 @@ export default function AuthModal() {
                 {isRegistering && (
                   <div className="mb-4">
                     <label className={labelClass} htmlFor="auth-nombre">Nombre Completo</label>
-                    <input id="auth-nombre" type="text" value={form.nombre} onChange={update('nombre')} className={inputClass} placeholder="Tu nombre" />
+                    <input id="auth-nombre" type="text" required value={form.nombre} onChange={update('nombre')} className={inputClass} placeholder="Tu nombre" />
                   </div>
                 )}
                 <div className="mb-4">
@@ -65,15 +75,17 @@ export default function AuthModal() {
                 </div>
                 <div className="mb-6">
                   <label className={labelClass} htmlFor="auth-pass">Contraseña</label>
-                  <input id="auth-pass" type="password" required value={form.password} onChange={update('password')} className={inputClass} placeholder="••••••••" />
+                  <input id="auth-pass" type="password" required minLength={isRegistering ? 8 : undefined} value={form.password} onChange={update('password')} className={inputClass} placeholder="••••••••" />
+                  {isRegistering && <p className="text-[11px] text-stone-400 mt-1">Mínimo 8 caracteres.</p>}
                 </div>
-                <button type="submit" className="w-full bg-brand-black text-white py-3 text-xs uppercase tracking-widest font-semibold hover:bg-stone-800 transition-colors mb-4">
-                  {isRegistering ? 'Registrar Cuenta' : 'Iniciar Sesión'}
+                {error && <p role="alert" className="text-xs text-red-600 mb-4">{error}</p>}
+                <button type="submit" disabled={sending} className="w-full bg-brand-black text-white py-3 text-xs uppercase tracking-widest font-semibold hover:bg-stone-800 transition-colors mb-4 disabled:opacity-50">
+                  {sending ? 'Enviando…' : isRegistering ? 'Registrar Cuenta' : 'Iniciar Sesión'}
                 </button>
               </form>
 
               <div className="text-center">
-                <button onClick={() => setIsRegistering((v) => !v)} className="text-xs text-stone-600 underline hover:text-brand-black">
+                <button onClick={() => { setIsRegistering((v) => !v); setError(null); }} className="text-xs text-stone-600 underline hover:text-brand-black">
                   {isRegistering ? '¿Ya tienes cuenta? Inicia sesión aquí' : '¿No tienes cuenta? Regístrate aquí'}
                 </button>
               </div>

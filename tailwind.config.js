@@ -7,6 +7,7 @@ export default {
           beige: "#f5f0e8",
           black: "#1a1a1a",
           taupe: "#8b7d6b",
+           sand: "#e6dccb",
         },
       },
     },

@@ -24,9 +24,10 @@ export default function ProductCard({ product }) {
         <p className="text-sm font-bold text-brand-black mb-4">{formatPrice(product.precio)}</p>
         <button
           onClick={() => addItem(product.id)}
-          className="w-full bg-brand-black text-white py-2 text-xs uppercase tracking-widest hover:bg-stone-800 transition-colors"
+          disabled={product.stock === 0}
+          className="w-full bg-brand-black text-white py-2 text-xs uppercase tracking-widest hover:bg-stone-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          Agregar al Carrito
+          {product.stock === 0 ? 'Agotado' : 'Agregar al Carrito'}
         </button>
       </div>
     </article>

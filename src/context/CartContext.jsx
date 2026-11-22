@@ -1,20 +1,22 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
-import { PRODUCTS } from '../data/products.js';
+import { useCatalog } from './CatalogContext.jsx';
 
 const CartContext = createContext(null);
 
 export function CartProvider({ children }) {
-  // Guardamos solo { id, qty }; el precio siempre se toma del catálogo.
+  // Guardamos solo { id, qty }; el precio siempre se toma del catálogo (API).
+  // Los productos que ya no estén activos en la BDD desaparecen del carrito.
+  const { products } = useCatalog();
   const [stored, setStored] = useLocalStorage('aromea_cart', []);
   const [isOpen, setIsOpen] = useState(false);
 
   const lines = useMemo(
     () =>
       stored
-        .map(({ id, qty }) => ({ product: PRODUCTS.find((p) => p.id === id), qty }))
+        .map(({ id, qty }) => ({ product: products.find((p) => p.id === id), qty }))
         .filter((l) => l.product),
-    [stored]
+    [stored, products]
   );
 
   const count = lines.reduce((sum, l) => sum + l.qty, 0);
