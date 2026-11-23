@@ -7,7 +7,9 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
+# Dependencias y builds (raíz, frontend/ y backend/)
+node_modules/
+**/node_modules/
 dist
 dist-ssr
 *.local
@@ -23,7 +25,13 @@ dist-ssr
 *.sln
 *.sw?
 
-# Variables de entorno (cadenas de conexión, secretos)
+# Variables de entorno (cadenas de conexión, secretos) en cualquier carpeta
 .env
 .env.*
+**/.env
+**/.env.*
 !.env.example
+!**/.env.example
+
+# Imágenes subidas desde el panel (contenido, no código)
+backend/uploads/

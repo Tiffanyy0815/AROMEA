@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-beige text-brand-ink font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    @apply bg-brand-peach text-brand-ink;
+  }
+}
+
+@layer components {
+  /* Botones en píldora, como en el login y el panel */
+  .btn-peach {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-peach px-6 py-3 text-sm font-bold text-brand-ink shadow-peach transition hover:bg-brand-peach-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none;
+  }
+  .btn-white {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-ink transition hover:bg-brand-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-brand-ink ring-1 ring-brand-ink/15 transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ink;
+  }
+  .field {
+    @apply w-full rounded-2xl bg-brand-mist px-4 py-3 text-sm text-brand-ink outline-none ring-1 ring-transparent transition placeholder:text-brand-muted focus:bg-white focus:ring-brand-sky;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-brand-peach-deep;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

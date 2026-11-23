@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AROMÉA | Beauty & Scent</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts & Lucide Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              beige: '#FFFFFF',
+              sand: '#F2F5F8',
+              taupe: '#FCAA8D',
+              accent: '#FCAA8D',
+              black: '#25253A',
+              sky: '#8CDFFF',
+              peach: '#FFD5C8',
+              card: '#FFFFFF'
+            }
+          },
+          fontFamily: {
+            serif: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { --navy:#25253A; --salmon:#FCAA8D; --peach:#FFD5C8; --sky:#8CDFFF; --mist:#F2F5F8; --muted:#6F7787; }
+    html { background: linear-gradient(135deg,#C4EFFF 0%,#8CDFFF 55%,#D9BBB0 100%) fixed; }
+    body.bg-brand-beige { background: transparent !important; color: var(--navy); font-weight: 500; }
+
+    /* Tipografía: una sola familia, negrita y sin mayúsculas espaciadas */
+    h1,h2,h3,h4,h5,.font-serif { font-family:'Plus Jakarta Sans',sans-serif !important; font-weight:700 !important; letter-spacing:-0.01em !important; font-style:normal !important; color:var(--navy); }
+    .font-serif.text-3xl.font-bold { font-weight:800 !important; letter-spacing:-0.02em !important; }
+    .uppercase { text-transform:none !important; }
+    [class*="tracking-"] { letter-spacing:0 !important; }
+    .font-light { font-weight:500 !important; }
+
+    /* Grises -> tonos del azul marino de la imagen */
+    .text-stone-300,.text-stone-400,.text-stone-500,.text-stone-600 { color:var(--muted) !important; }
+    .text-stone-700,.text-stone-800,.text-stone-900 { color:var(--navy) !important; }
+    .text-amber-800,.text-amber-500,.text-amber-200 { color:var(--salmon) !important; }
+    .bg-stone-100 { background:var(--mist) !important; }
+    .border-stone-100,.border-stone-200,.border-stone-300 { border-color:#E3E8EE !important; }
+
+    /* Barra de anuncios y navegación */
+    .bg-brand-black { background:var(--salmon) !important; color:var(--navy) !important; }
+    nav.sticky { background:rgba(255,255,255,.92) !important; border-radius:0 0 2rem 2rem; border-bottom:0 !important; box-shadow:0 10px 30px rgba(37,37,58,.08); }
+
+    /* Botones: píldora, salmón con texto azul marino */
+    button.bg-brand-black { border-radius:9999px; font-weight:700; color:var(--navy) !important; }
+    button.bg-brand-black:hover { background:var(--peach) !important; }
+    #cart-count { background:var(--salmon) !important; color:var(--navy) !important; }
+
+    /* Tarjetas, imágenes y campos redondeados */
+    .bg-white.border { border-radius:1.5rem !important; border-color:transparent !important; background:var(--mist) !important; }
+    .bg-white.border img, .bg-white.border .aspect-square { border-radius:1.25rem; }
+    .bg-white.border .aspect-square { margin:.4rem .4rem 0; }
+    input, select { border-radius:.9rem !important; background:var(--mist) !important; border-color:transparent !important; }
+    input:focus, select:focus { border-color:var(--sky) !important; box-shadow:0 0 0 3px rgba(140,223,255,.45); }
+    ::selection { background:var(--sky); color:var(--navy); }
+  </style>
+</head>
+<body class="bg-brand-beige text-brand-black font-sans antialiased selection:bg-brand-taupe selection:text-white">
+
+  <!-- BARRA SUPERIOR DE ANUNCIOS -->
+  <div class="bg-brand-black text-white text-xs py-2 px-4 text-center tracking-widest uppercase">
+    Envíos a todo el país (RD$) via Metro & Caribe Pack | WhatsApp: 829-707-8770
+  </div>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="sticky top-0 z-40 bg-brand-beige/90 backdrop-blur-md border-b border-brand-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- REDES SOCIALES -->
+      <div class="flex items-center space-x-5">
+        <a href="https://instagram.com/aromeashop__05" target="_blank" class="hover:opacity-75 transition-opacity">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a href="https://wa.me/18297078770" target="_blank" class="hover:opacity-75 transition-opacity text-green-700">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+      </div>
+
+      <!-- LOGO LIMPIO Y MINIMALISTA -->
+      <div class="text-center">
+        <a href="#" class="inline-block">
+          <span class="font-serif text-3xl font-bold tracking-[0.2em] block">AROMÉA</span>
+          <span class="text-[9px] tracking-[0.3em] text-stone-500 uppercase font-medium">Beauty & Scent</span>
+        </a>
+      </div>
+
+      <!-- ACCIONES DE USUARIO Y CARRITO -->
+      <div class="flex items-center space-x-6">
+        <!-- BOTÓN DE REGISTRO / MI CUENTA -->
+        <button onclick="toggleAuthModal()" class="flex items-center space-x-2 text-xs uppercase tracking-widest font-semibold hover:opacity-75 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="user-label" class="hidden sm:inline">Cuenta</span>
+        </button>
+
+        <!-- CARRITO -->
+        <button onclick="toggleCart()" class="relative p-1 hover:opacity-75 focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="border-t border-brand-sand py-3 bg-white/50">
+      <div class="max-w-7xl mx-auto px-4 flex justify-center space-x-8 text-xs tracking-widest uppercase font-medium">
+        <button onclick="filterCategory('todos')" class="hover:text-brand-accent transition-colors font-bold text-amber-800">Todos</button>
+        <button onclick="filterCategory('maquillaje')" class="hover:text-brand-accent transition-colors">Maquillaje</button>
+        <button onclick="filterCategory('carteras')" class="hover:text-brand-accent transition-colors">Bolsos & Carteras</button>
+        <button onclick="filterCategory('fragancias')" class="hover:text-brand-accent transition-colors">Fragancias</button>
+        <button onclick="filterCategory('Cuidado de la piel y corporal')" class="hover:text-brand-accent transition-colors">Cuidado de la piel y corporal</button>
+        <button onclick="filterCategory('combos')" class="hover:text-brand-accent transition-colors">Combos</button>
+        <button onclick="filterCategory('Sets')" class="hover:text-brand-accent transition-colors">Sets</button>
+        
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN "SOBRE NOSOTROS" -->
+  <section class="py-16 bg-white border-b border-brand-sand">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <span class="text-xs tracking-[0.3em] uppercase text-stone-400 font-semibold mb-2 block">Nuestra Filosofía</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-normal mb-6 tracking-wide">La belleza de lo esencial</h2>
+      <p class="text-stone-600 leading-relaxed font-light text-base sm:text-lg mb-6">
+        En <strong class="font-semibold text-brand-black">AROMÉA</strong> creemos que la belleza se encuentra en los pequeños detalles y en la simplicidad de lo natural. Nacimos con la idea de crear una experiencia donde el cuidado personal se convierta en un momento de tranquilidad, bienestar y conexión contigo mismo.
+      </p>
+      <p class="text-stone-600 leading-relaxed font-light text-base sm:text-lg mb-8">
+        Nuestra filosofía se basa en el minimalismo, la elegancia y la autenticidad. Apostamos por productos cuidadosamente seleccionados y una esencia que transmite serenidad, armonía y sofisticación.
+      </p>
+      <div class="inline-block border-y border-brand-taupe/40 py-3 px-8">
+        <p class="font-serif italic text-lg sm:text-xl text-stone-800">
+          "Elegancia y Cuidado. Esa es nuestra esencia."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <section id="productos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-end mb-10 border-b border-brand-sand pb-4">
+      <div>
+        <h3 id="cat-title" class="font-serif text-2xl font-normal uppercase tracking-wider">Colección Principal</h3>
+        <p class="text-xs text-stone-500 mt-1">Selección de productos en República Dominicana (RD$)</p>
+      </div>
+    </div>
+
+    <!-- GRID DE PRODUCTOS -->
+    <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-5">
+      <!-- Carga dinámica -->
+    </div>
+  </section>
+
+  <!-- RESEÑAS DE CLIENTES -->
+  <section class="py-16 bg-brand-sand/30 border-y border-brand-sand">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <span class="text-xs tracking-[0.2em] uppercase text-stone-500 font-semibold block mb-1">Opiniones Verificadas</span>
+        <h3 class="font-serif text-3xl font-normal">Lo que dicen nuestras clientas</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-sm shadow-sm border border-brand-sand flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-500 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="text-stone-700 text-sm leading-relaxed mb-4">"El envío a Santo Domingo Este llegó rapidísimo. El packaging es bellísimo y el labial Rhode original 100%. Recomendados total."</p>
+          </div>
+          <div class="border-t border-stone-100 pt-3 flex items-center justify-between">
+            <span class="font-semibold text-xs tracking-wider uppercase">Camila M.</span>
+            <span class="text-[10px] text-stone-400">Compra verificada</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-sm shadow-sm border border-brand-sand flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-500 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="text-stone-700 text-sm leading-relaxed mb-4">"Compré el combo de la cartera Coach con dije de cereza. Los acabados son hermosos y la atención por WhatsApp fue muy amable."</p>
+          </div>
+          <div class="border-t border-stone-100 pt-3 flex items-center justify-between">
+            <span class="font-semibold text-xs tracking-wider uppercase">Valeria S.</span>
+            <span class="text-[10px] text-stone-400">Compra verificada</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-sm shadow-sm border border-brand-sand flex flex-col justify-between">
+          <div>
+            <div class="flex text-amber-500 mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 fill-current"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="text-stone-700 text-sm leading-relaxed mb-4">"El body mist de Victoria's Secret huele espectacular. Hice la transferencia por Banreservas y me enviaron por Metro Pac a Santiago."</p>
+          </div>
+          <div class="border-t border-stone-100 pt-3 flex items-center justify-between">
+            <span class="font-semibold text-xs tracking-wider uppercase">Isabella R.</span>
+            <span class="text-[10px] text-stone-400">Compra verificada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES (FAQ) -->
+  <section class="py-16 max-w-4xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h4 class="font-serif text-3xl font-normal mb-2">Preguntas Frecuentes</h4>
+      <p class="text-stone-500 text-xs tracking-widest uppercase">Información útil sobre entregas y compras</p>
+    </div>
+    
+    <div class="space-y-4 text-sm">
+      <div class="border border-brand-sand bg-white p-5 rounded-sm">
+        <p class="font-semibold text-base mb-1">¿Cómo realizan los envíos a provincias?</p>
+        <p class="text-stone-600 text-xs leading-relaxed">Realizamos envíos a todo el país mediante Metro Pac, Caribe Pack y Vimenpaq. Tu paquete llega de 24 a 48 horas tras confirmar el pago.</p>
+      </div>
+
+      <div class="border border-brand-sand bg-white p-5 rounded-sm">
+        <p class="font-semibold text-base mb-1">¿Cuáles son las entregas en Santo Domingo Este?</p>
+        <p class="text-stone-600 text-xs leading-relaxed">Contamos con servicio de mensajería directa en Santo Domingo Este y Gran Santo Domingo con tarifa fija y entrega el mismo día.</p>
+      </div>
+
+      <div class="border border-brand-sand bg-white p-5 rounded-sm">
+        <p class="font-semibold text-base mb-1">¿Los productos son 100% auténticos?</p>
+        <p class="text-stone-600 text-xs leading-relaxed">Garantizamos autenticidad total en todos nuestros cosméticos, carteras y perfumes importados directamente de tiendas oficiales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA (FOOTER) -->
+  <footer class="bg-brand-black text-white pt-16 pb-8 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+      <div>
+        <span class="font-serif text-2xl tracking-widest block mb-3">AROMÉA</span>
+        <p class="text-xs text-stone-400 leading-relaxed mb-4">Maison de cosmética, perfumería de autor y marroquinería fina. Diseñado para realzar la belleza natural con sutileza.</p>
+        <p class="text-xs text-amber-200">📍 Santo Domingo Este, República Dominicana</p>
+      </div>
+
+      <div>
+        <h5 class="text-xs uppercase tracking-widest text-stone-400 mb-4 font-semibold">Redes Sociales & Contacto</h5>
+        <ul class="space-y-2 text-xs text-stone-300">
+          <li><a href="https://instagram.com/aromeashop__05" target="_blank" class="hover:text-amber-200">Instagram: @aromeashop__05</a></li>
+          <li><a href="https://tiktok.com/@aromeashop__05" target="_blank" class="hover:text-amber-200">TikTok: @aromeashop__05</a></li>
+          <li><a href="https://wa.me/18297078770" target="_blank" class="hover:text-amber-200">WhatsApp: 829-707-8770</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="text-xs uppercase tracking-widest text-stone-400 mb-4 font-semibold">Servicio en RD</h5>
+        <p class="text-xs text-stone-400 leading-relaxed mb-2">Atención al cliente vía WhatsApp de Lunes a Sábado de 9:00 AM a 7:00 PM.</p>
+        <p class="text-xs text-stone-500">© 2026 AROMÉA. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE REGISTRO / INICIO DE SESIÓN -->
+  <div id="auth-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen p-4 text-center">
+      <div onclick="toggleAuthModal()" class="fixed inset-0 bg-black/50 transition-opacity"></div>
+
+      <div class="relative bg-white max-w-md w-full p-8 text-left shadow-xl z-10 border border-brand-sand">
+        <button onclick="toggleAuthModal()" class="absolute top-4 right-4 text-stone-400 hover:text-black">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+        </button>
+
+        <h3 id="auth-title" class="font-serif text-2xl font-normal text-stone-900 mb-2">Crear una Cuenta</h3>
+        <p id="auth-subtitle" class="text-xs text-stone-500 mb-6">Regístrate para realizar tus pedidos en AROMÉA.</p>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+          <div id="name-field" class="mb-4">
+            <label class="block text-xs uppercase tracking-widest font-semibold text-stone-700 mb-1">Nombre Completo</label>
+            <input type="text" id="user-name" class="w-full border border-stone-300 p-2 text-sm focus:border-brand-black outline-none" placeholder="Tu Nombre">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-xs uppercase tracking-widest font-semibold text-stone-700 mb-1">Correo Electrónico</label>
+            <input type="email" id="user-email" required class="w-full border border-stone-300 p-2 text-sm focus:border-brand-black outline-none" placeholder="ejemplo@correo.com">
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-xs uppercase tracking-widest font-semibold text-stone-700 mb-1">Contraseña</label>
+            <input type="password" id="user-password" required class="w-full border border-stone-300 p-2 text-sm focus:border-brand-black outline-none" placeholder="••••••••">
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full bg-brand-black text-white py-3 text-xs uppercase tracking-widest font-semibold hover:bg-stone-800 transition-colors mb-4">
+            Registrar Cuenta
+          </button>
+        </form>
+
+        <div class="text-center">
+          <button onclick="toggleAuthMode()" id="auth-switch-btn" class="text-xs text-stone-600 underline hover:text-brand-black">
+            ¿Ya tienes cuenta? Inicia sesión aquí
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL LATERAL DEL CARRITO (MÉTODOS DE PAGO EXCLUSIVOS AQUÍ) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-black/50 transition-opacity"></div>
+
+    <div class="fixed inset-y-0 right-0 pl-10 max-w-full flex">
+      <div class="w-screen max-w-md bg-white shadow-xl flex flex-col">
+        
+        <!-- Encabezado del Carrito -->
+        <div class="p-6 bg-brand-beige border-b border-brand-sand flex items-center justify-between">
+          <h2 class="font-serif text-xl font-medium tracking-wide">Tu Carrito de Compras</h2>
+          <button onclick="toggleCart()" class="text-stone-500 hover:text-black">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Lista de Artículos -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+          <!-- Se llena mediante JS -->
+        </div>
+
+        <!-- SELECCIÓN DE MÉSTATICOS Y MÉTODOS DE PAGO -->
+        <div class="p-6 border-t border-brand-sand bg-brand-beige/50">
+          <label class="block text-xs uppercase tracking-widest font-semibold text-stone-700 mb-2">Método de Pago</label>
+          <select id="payment-method" class="w-full border border-stone-300 bg-white p-2 text-xs mb-4 focus:border-brand-black outline-none">
+            <option value="Transferencia Banreservas / BHD / Popular">Transferencia Bancaria (Banreservas / BHD / Popular)</option>
+            <option value="PayPal">PayPal</option>
+            <option value="Pago Contra Entrega">Pago Contra Entrega (Santo Domingo)</option>
+          </select>
+
+          <div class="flex justify-between text-base font-semibold text-stone-900 mb-4">
+            <p>Subtotal</p>
+            <p id="cart-total">RD$ 0</p>
+          </div>
+          
+          <button onclick="finalizarPedido()" class="w-full bg-brand-black text-white py-3 text-xs uppercase tracking-widest font-semibold hover:bg-stone-800 transition-colors">
+            Finalizar Pedido vía WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT COMPLETO -->
+  <script>
+    // Si los íconos no cargan, la tienda sigue funcionando
+    function refreshIcons() { try { if (window.lucide) lucide.createIcons(); } catch (e) { console.warn('Lucide no disponible', e); } }
+
+    const productos = [
+      { id: 1, ref: 'L1·1', nombre: 'Set de Brochas Essentials Collection 28 pzs', marca: 'Aroméa', categoria: 'combos', precio: 3800, img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500' },
+      { id: 2, ref: 'L1·3', nombre: 'Cartera Baguette con Dije de Cereza Negra', marca: 'Coach', categoria: 'carteras', precio: 8500, img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500' },
+      { id: 3, ref: 'L1·9', nombre: 'Perfume Game of Spades Full-House', marca: 'Jo Milano', categoria: 'fragancias', precio: 6200, img: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500' },
+      { id: 4, ref: 'L2·1', nombre: 'Peptide Lip Tint (Brillo Hidratante)', marca: 'Rhode', categoria: 'maquillaje', precio: 1950, img: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500' },
+      { id: 5, ref: 'L2·3', nombre: 'Set Cherry Desire (Loción + Mist)', marca: "Victoria's Secret", categoria: 'combos', precio: 2400, img: 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=500' },
+      { id: 6, ref: 'L2·8', nombre: 'Set Forever Cherry Blossom', marca: 'Bath & Body Works', categoria: 'combos', precio: 2300, img: 'https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?w=500' },
+      { id: 7, ref: 'L1·10', nombre: 'Game of Spades Royale', marca: 'Jo Milano', categoria: 'fragancias', precio: 6500, img: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=500' }
+    ];
+
+    let carrito = [];
+    let usuarioActual = JSON.parse(localStorage.getItem('aromea_user')) || null;
+    let isRegistering = true;
+
+    if (usuarioActual) {
+      document.getElementById('user-label').innerText = usuarioActual.nombre || 'Mi Cuenta';
+    }
+
+    function renderProducts(lista) {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = lista.map(p => `
+        <div class="bg-white border border-brand-sand rounded-sm overflow-hidden group hover:shadow-md transition-shadow">
+          <div class="relative aspect-square overflow-hidden bg-stone-100">
+            <img src="${p.img}" alt="${p.nombre}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-1.5 left-1.5 bg-brand-black text-white text-[9px] px-1.5 py-0.5 uppercase tracking-widest font-semibold">${p.marca}</span>
+          </div>
+          <div class="p-3 text-center">
+            <p class="text-[9px] text-stone-400 uppercase tracking-widest mb-0.5">Ref: ${p.ref}</p>
+            <h4 class="font-serif text-xs sm:text-sm font-medium mb-1.5 text-stone-800 leading-snug line-clamp-2">${p.nombre}</h4>
+            <p class="text-xs sm:text-sm font-bold text-brand-black mb-3">RD$ ${p.precio.toLocaleString()}</p>
+            <button onclick="addToCart(${p.id})" class="w-full bg-brand-black text-white py-1.5 text-[11px] uppercase tracking-widest hover:bg-stone-800 transition-colors">
+              Agregar al Carrito
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCategory(cat) {
+      if (cat === 'todos') {
+        renderProducts(productos);
+      } else {
+        const filtrados = productos.filter(p => p.categoria === cat);
+        renderProducts(filtrados);
+      }
+    }
+
+    // REGISTRO Y LOGIN
+    function toggleAuthModal() {
+      document.getElementById('auth-modal').classList.toggle('hidden');
+    }
+
+    function toggleAuthMode() {
+      isRegistering = !isRegistering;
+      const title = document.getElementById('auth-title');
+      const subtitle = document.getElementById('auth-subtitle');
+      const nameField = document.getElementById('name-field');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const switchBtn = document.getElementById('auth-switch-btn');
+
+      if (isRegistering) {
+        title.innerText = 'Crear una Cuenta';
+        subtitle.innerText = 'Regístrate para realizar tus pedidos en AROMÉA.';
+        nameField.classList.remove('hidden');
+        submitBtn.innerText = 'Registrar Cuenta';
+        switchBtn.innerText = '¿Ya tienes cuenta? Inicia sesión aquí';
+      } else {
+        title.innerText = 'Iniciar Sesión';
+        subtitle.innerText = 'Ingresa tus datos para acceder a tu cuenta.';
+        nameField.classList.add('hidden');
+        submitBtn.innerText = 'Iniciar Sesión';
+        switchBtn.innerText = '¿No tienes cuenta? Regístrate aquí';
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('user-email').value;
+      const name = isRegistering ? document.getElementById('user-name').value : email.split('@')[0];
+
+      usuarioActual = { nombre: name, email: email };
+      localStorage.setItem('aromea_user', JSON.stringify(usuarioActual));
+      document.getElementById('user-label').innerText = name;
+      toggleAuthModal();
+    }
+
+    // CARRITO
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('hidden');
+    }
+
+    function addToCart(id) {
+      const item = productos.find(p => p.id === id);
+      carrito.push(item);
+      updateCartUI();
+      toggleCart();
+    }
+
+    function removeFromCart(index) {
+      carrito.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-count').innerText = carrito.length;
+      const container = document.getElementById('cart-items');
+
+      if (carrito.length === 0) {
+        container.innerHTML = `<p class="text-center text-stone-500 text-sm py-8">Tu carrito está vacío.</p>`;
+        document.getElementById('cart-total').innerText = 'RD$ 0';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = carrito.map((p, index) => {
+        total += p.precio;
+        return `
+          <div class="flex items-center space-x-4 border-b border-brand-sand pb-4">
+            <img src="${p.img}" alt="${p.nombre}" class="w-16 h-16 object-cover rounded border border-stone-200">
+            <div class="flex-1">
+              <h5 class="text-xs font-semibold text-stone-800">${p.nombre}</h5>
+              <p class="text-xs text-stone-500 font-bold mt-1">RD$ ${p.precio.toLocaleString()}</p>
+            </div>
+            <button onclick="removeFromCart(${index})" class="text-stone-400 hover:text-red-500">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-total').innerText = `RD$ ${total.toLocaleString()}`;
+      refreshIcons();
+    }
+
+    function finalizarPedido() {
+      if (carrito.length === 0) return;
+      const metodoPago = document.getElementById('payment-method').value;
+      let mensaje = "¡Hola! Quisiera realizar el siguiente pedido en AROMÉA:%0A%0A";
+      let total = 0;
+      carrito.forEach((p, i) => {
+        mensaje += `${i + 1}. ${p.nombre} - RD$ ${p.precio.toLocaleString()}%0A`;
+        total += p.precio;
+      });
+      mensaje += `%0ATotal: RD$ ${total.toLocaleString()}%0AMétodo de Pago: ${metodoPago}`;
+      if (usuarioActual) {
+        mensaje += `%0ACliente: ${usuarioActual.nombre} (${usuarioActual.email})`;
+      }
+      window.open(`https://wa.me/18297078770?text=${mensaje}`, '_blank');
+    }
+
+    renderProducts(productos);
+    refreshIcons();
+  </script>
+</body>
+</html>
