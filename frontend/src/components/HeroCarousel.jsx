@@ -10,13 +10,12 @@ const INTERVAL_MS = 6000;
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-// Fondo con manchas difuminadas y la esfera del login
+// Fondo con manchas difuminadas
 function Backdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
       <div className="absolute -left-16 bottom-[-5rem] h-72 w-72 rounded-full bg-white/40 blur-3xl" />
       <div className="absolute right-[-4rem] top-[-4rem] h-80 w-80 rounded-full bg-brand-sky/80 blur-3xl" />
-      <div className="absolute bottom-8 left-[38%] hidden h-28 w-28 rounded-full bg-[radial-gradient(circle_at_30%_25%,#ffffff_0%,#FFDCCD_30%,#FDAB8F_75%)] opacity-90 shadow-[0_20px_40px_-10px_rgba(253,171,143,0.7)] lg:block" />
     </div>
   );
 }

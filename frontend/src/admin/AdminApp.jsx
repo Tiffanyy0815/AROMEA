@@ -237,6 +237,7 @@ export default function AdminApp() {
         <ProductModal
           key={editing === 'new' ? 'new' : editing.id}
           producto={editing === 'new' ? null : editing}
+          productos={productos}
           categorias={categorias}
           onUpload={upload}
           onDiscardUploads={discardUploads}

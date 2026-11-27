@@ -26,10 +26,13 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"],
-        display: ["'Bricolage Grotesque'", "'Plus Jakarta Sans'", "system-ui", "sans-serif"],
-        // font-serif se usaba para títulos: ahora usa la tipografía de titulares del panel
-        serif: ["'Bricolage Grotesque'", "'Plus Jakarta Sans'", "system-ui", "sans-serif"],
+        // Tienda: Montserrat para textos y títulos (estilo sans geométrico tipo Fashion Nova)
+        sans: ["'Montserrat'", "system-ui", "sans-serif"],
+        display: ["'Montserrat'", "system-ui", "sans-serif"],
+        // font-serif se usaba para títulos: usa la misma tipografía de títulos
+        serif: ["'Montserrat'", "system-ui", "sans-serif"],
+        // Solo el logo conserva su tipografía propia
+        logo: ["'Bricolage Grotesque'", "'Montserrat'", "system-ui", "sans-serif"],
       },
       boxShadow: {
         soft: "0 30px 80px -30px rgba(46,42,59,0.35)",

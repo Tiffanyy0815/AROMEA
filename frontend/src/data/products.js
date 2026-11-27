@@ -14,6 +14,8 @@ export const toProduct = (p) => ({
   stock: p.stock,
   descripcion: p.descripcion,
   img: p.imagenes?.[0] ?? '',
+  imagenes: p.imagenes ?? [],
+  componentes: (p.componentes ?? []).map((c) => ({ nombre: c.nombre, cantidad: c.cantidad ?? 1, producto: c.producto ? String(c.producto) : null })),
 });
 
 // GET /api/categorias  ->  [{ id, label }], con "Todos" al principio

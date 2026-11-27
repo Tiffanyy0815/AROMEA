@@ -4,7 +4,7 @@ import { useCart } from '../context/CartContext.jsx';
 import { formatPrice } from '../utils/format.js';
 import { sizedImage } from '../utils/image.js';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, onOpen }) {
   const { addItem } = useCart();
   const [imgOk, setImgOk] = useState(Boolean(product.img));
   const agotado = product.stock === 0;
@@ -13,6 +13,13 @@ export default function ProductCard({ product }) {
   return (
     <article className="group flex flex-col">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand-peach-soft to-brand-sky-soft">
+        {/* La foto abre el detalle del producto */}
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`Ver detalles de ${product.nombre}`}
+          className="block h-full w-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-ink"
+        >
         {imgOk ? (
           <img
             src={sizedImage(product.img, 600)}
@@ -27,8 +34,9 @@ export default function ProductCard({ product }) {
             <ShoppingBag className="h-10 w-10" strokeWidth={1.5} />
           </span>
         )}
+        </button>
 
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
           {product.marca && (
             <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold backdrop-blur">{product.marca}</span>
           )}
@@ -50,7 +58,11 @@ export default function ProductCard({ product }) {
       </div>
 
       <div className="flex flex-1 flex-col px-1 pt-3">
-        <h3 className="font-sans text-sm font-semibold leading-snug sm:text-[15px]">{product.nombre}</h3>
+        <h3 className="font-sans text-sm font-semibold leading-snug sm:text-[15px]">
+          <button type="button" onClick={onOpen} className="text-left hover:underline hover:underline-offset-4">
+            {product.nombre}
+          </button>
+        </h3>
         {product.ref && <p className="mt-0.5 text-[11px] text-brand-muted">Ref. {product.ref}</p>}
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
           <p className="whitespace-nowrap font-display text-base font-bold sm:text-lg">{formatPrice(product.precio)}</p>

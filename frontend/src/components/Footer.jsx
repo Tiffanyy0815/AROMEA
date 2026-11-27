@@ -1,18 +1,14 @@
 import { Instagram, MapPin, MessageCircle, Truck } from 'lucide-react';
 import { SITE } from '../data/site.js';
+import Logo from './Logo.jsx';
 
 export default function Footer() {
   return (
     <footer className="mx-auto max-w-7xl px-4 pb-6 pt-8 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-[2rem] bg-brand-ink px-6 py-12 text-white sm:rounded-[2.5rem] sm:px-12">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-peach/30 blur-3xl" />
-          <div className="absolute -bottom-28 left-10 h-64 w-64 rounded-full bg-brand-sky/20 blur-3xl" />
-        </div>
-
-        <div className="relative grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="rounded-[2rem] bg-brand-ink px-6 py-12 text-white sm:rounded-[2.5rem] sm:px-12">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="font-display text-3xl font-extrabold">{SITE.name}</p>
+            <p><Logo className="text-3xl" /></p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">
               Cosmética, perfumería de autor y marroquinería fina para realzar tu belleza natural.
             </p>
@@ -56,7 +52,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="relative mt-12 border-t border-white/10 pt-6 text-xs text-white/50">
+        <p className="mt-12 border-t border-white/10 pt-6 text-xs text-white/50">
           © {new Date().getFullYear()} {SITE.name}. Todos los derechos reservados.
         </p>
       </div>

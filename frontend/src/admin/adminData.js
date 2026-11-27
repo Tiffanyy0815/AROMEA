@@ -5,6 +5,14 @@ import { api, uploadImage } from '../api/client.js'
 
 // ---------- productos ----------
 
+// Categorías cuyos productos se arman con otros productos (igual que CATEGORIAS_COMBO en el backend)
+export const CATEGORIAS_COMBO = ['combos']
+export const esCombo = (categoria) => CATEGORIAS_COMBO.includes(categoria)
+
+// Clave estable para las filas de componentes del formulario (no se envía a la API)
+let claves = 0
+export const nuevaClave = () => `c${++claves}`
+
 // Documento de la colección "productos" -> forma que usan las pantallas del panel
 const toAdminProduct = (p) => ({
   id: p._id,
@@ -16,6 +24,7 @@ const toAdminProduct = (p) => ({
   stock: p.stock,
   descripcion: p.descripcion ?? '',
   imagen: p.imagenes?.[0] ?? '',
+  componentes: (p.componentes ?? []).map((c) => ({ key: nuevaClave(), nombre: c.nombre ?? '', cantidad: c.cantidad ?? 1, producto: c.producto ? String(c.producto) : '' })),
   activo: p.activo,
 })
 
@@ -29,6 +38,11 @@ const toPayload = (f) => ({
   stock: Number(f.stock),
   descripcion: f.descripcion ?? '',
   imagenes: f.imagen?.trim() ? [f.imagen.trim()] : [],
+  componentes: esCombo(f.categoria)
+    ? (f.componentes ?? [])
+        .filter((c) => c.nombre.trim() || c.producto)
+        .map((c) => ({ nombre: c.nombre.trim(), cantidad: Number(c.cantidad) || 1, producto: c.producto || undefined }))
+    : [],
   activo: Boolean(f.activo),
 })
 

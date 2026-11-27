@@ -23,11 +23,11 @@ export function CartProvider({ children }) {
   const total = lines.reduce((sum, l) => sum + l.product.precio * l.qty, 0);
 
   const addItem = useCallback(
-    (id) => {
+    (id, n = 1) => {
       setStored((prev) =>
         prev.some((i) => i.id === id)
-          ? prev.map((i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i))
-          : [...prev, { id, qty: 1 }]
+          ? prev.map((i) => (i.id === id ? { ...i, qty: i.qty + n } : i))
+          : [...prev, { id, qty: n }]
       );
       setIsOpen(true);
     },

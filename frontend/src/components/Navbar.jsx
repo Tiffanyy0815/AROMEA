@@ -1,6 +1,7 @@
 import { Instagram, ShoppingBag } from 'lucide-react';
 import { SITE } from '../data/site.js';
 import { useCart } from '../context/CartContext.jsx';
+import Logo from './Logo.jsx';
 
 const LINKS = [
   { href: '#categorias', label: 'Categorías' },
@@ -18,8 +19,8 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-white/60 bg-brand-beige/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:h-20 sm:px-6 lg:px-8">
         <a href="#" className="flex flex-col leading-none">
-          <span className="font-display text-2xl font-extrabold tracking-tight sm:text-[1.7rem]">{SITE.name}</span>
-          <span className="mt-0.5 text-[10px] font-semibold text-brand-muted">{SITE.tagline}</span>
+          <Logo className="text-2xl tracking-tight sm:text-[1.7rem]" />
+          <span className="mt-1.5 text-[10px] font-semibold text-brand-muted">{SITE.tagline}</span>
         </a>
 
         <nav aria-label="Principal" className="ml-6 hidden items-center gap-1 md:flex">

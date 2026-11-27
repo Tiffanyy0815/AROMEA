@@ -47,6 +47,18 @@ db.createCollection('productos', {
         stock: { bsonType: 'int', minimum: 0 },
         descripcion: { bsonType: 'string' },
         imagenes: { bsonType: 'array', items: { bsonType: 'string' } },
+        componentes: {
+          bsonType: 'array',
+          items: {
+            bsonType: 'object',
+            required: ['nombre'],
+            properties: {
+              nombre: { bsonType: 'string' },
+              cantidad: { bsonType: ['int', 'double'], minimum: 1 },
+              producto: { bsonType: 'objectId' },
+            },
+          },
+        },
         activo: { bsonType: 'bool' },
         creadoEn: { bsonType: 'date' },
       },

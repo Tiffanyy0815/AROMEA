@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { BTN, INPUT } from './adminData.js'
+import { BTN, INPUT, esCombo } from './adminData.js'
 import ImagePicker from './ImagePicker.jsx'
+import ComboPicker from './ComboPicker.jsx'
 
-const VACIO = { ref: '', nombre: '', marca: '', categoria: '', precio: '', stock: '', descripcion: '', imagen: '', activo: true }
+const VACIO = { ref: '', nombre: '', marca: '', categoria: '', precio: '', stock: '', descripcion: '', imagen: '', componentes: [], activo: true }
 
 function Field({ label, htmlFor, error, children }) {
   return (
@@ -14,7 +15,7 @@ function Field({ label, htmlFor, error, children }) {
   )
 }
 
-export default function ProductModal({ producto, categorias, onSave, onClose, onUpload, onDiscardUploads }) {
+export default function ProductModal({ producto, productos = [], categorias, onSave, onClose, onUpload, onDiscardUploads }) {
   const [form, setForm] = useState(producto ?? { ...VACIO, categoria: categorias[0]?.id ?? '' })
   const [errors, setErrors] = useState({})
   const [saving, setSaving] = useState(false)
@@ -51,6 +52,14 @@ export default function ProductModal({ producto, categorias, onSave, onClose, on
     if (form.precio === '' || !(Number(form.precio) >= 1)) next.precio = 'Indica un precio de al menos RD$1.'
     if (form.stock === '' || Number(form.stock) < 0 || !Number.isInteger(Number(form.stock)))
       next.stock = 'Indica las unidades disponibles (número entero).'
+    if (esCombo(form.categoria)) {
+      const filas = (form.componentes ?? []).filter((c) => c.nombre.trim() || c.producto)
+      const cantidadMala = filas.some((c) => {
+        const n = Number(c.cantidad)
+        return !Number.isInteger(n) || n < 1 || n > 99
+      })
+      if (cantidadMala) next.componentes = 'La cantidad de cada producto debe ser un número entero entre 1 y 99.'
+    }
     setErrors(next)
     if (Object.keys(next).length) return
     setSaving(true)
@@ -110,8 +119,24 @@ export default function ProductModal({ producto, categorias, onSave, onClose, on
         </Field>
 
         <Field label="Descripción" htmlFor="p-desc">
-          <textarea id="p-desc" rows={3} value={form.descripcion} onChange={set('descripcion')} className={INPUT} />
+          <textarea
+            id="p-desc"
+            rows={6}
+            value={form.descripcion}
+            onChange={set('descripcion')}
+            placeholder={'Se muestra al abrir el producto en la tienda. Ej.:\nNotas de salida: bergamota y pera.\nTamaño: 100 ml. Duración: 8 horas.'}
+            className={INPUT}
+          />
         </Field>
+
+        {esCombo(form.categoria) && (
+          <ComboPicker
+            productos={productos.filter((p) => p.id !== producto?.id && !esCombo(p.categoria))}
+            value={form.componentes ?? []}
+            onChange={(componentes) => setForm((f) => ({ ...f, componentes }))}
+          />
+        )}
+        {errors.componentes && <p className="-mt-2 text-xs text-[#8A3B22]">{errors.componentes}</p>}
 
         <ImagePicker
           value={form.imagen}

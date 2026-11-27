@@ -1,6 +1,15 @@
+import { useState } from 'react';
 import ProductCard from './ProductCard.jsx';
+import ProductDetail from './ProductDetail.jsx';
+import { useCatalog } from '../context/CatalogContext.jsx';
 
 export default function ProductGrid({ title, products, categories, active, onChange }) {
+  const { products: catalogo } = useCatalog();
+  const [selectedId, setSelectedId] = useState(null);
+  // Se busca en todo el catálogo (no solo en el filtro actual): así se puede abrir un producto
+  // de otra categoría desde un combo, y el stock y el precio siempre están al día
+  const selected = catalogo.find((p) => p.id === selectedId);
+
   return (
     <section id="productos" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -42,9 +51,19 @@ export default function ProductGrid({ title, products, categories, active, onCha
       ) : (
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
           {products.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <ProductCard key={p.id} product={p} onOpen={() => setSelectedId(p.id)} />
           ))}
         </div>
+      )}
+
+      {selected && (
+        <ProductDetail
+          key={selected.id}
+          product={selected}
+          categoryLabel={categories.find((c) => c.id === selected.categoria)?.label}
+          onClose={() => setSelectedId(null)}
+          onOpenProduct={setSelectedId}
+        />
       )}
     </section>
   );
