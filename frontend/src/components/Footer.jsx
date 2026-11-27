@@ -1,4 +1,4 @@
-import { Instagram, MapPin, MessageCircle } from 'lucide-react';
+import { Instagram, MapPin, MessageCircle, Truck } from 'lucide-react';
 import { SITE } from '../data/site.js';
 
 export default function Footer() {
@@ -16,9 +16,14 @@ export default function Footer() {
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">
               Cosmética, perfumería de autor y marroquinería fina para realzar tu belleza natural.
             </p>
-            <p className="mt-4 flex items-center gap-2 text-sm text-brand-peach">
-              <MapPin className="h-4 w-4" /> {SITE.location}
-            </p>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li className="flex items-center gap-2 text-brand-peach">
+                <MapPin className="h-4 w-4 shrink-0" /> {SITE.location}
+              </li>
+              <li className="flex items-center gap-2 text-white/80">
+                <Truck className="h-4 w-4 shrink-0 text-brand-peach" /> Envíos a todo el país vía Metro & Caribe Pack
+              </li>
+            </ul>
           </div>
 
           <div>

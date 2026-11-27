@@ -2,7 +2,7 @@ import express, { Router } from 'express';
 import Producto from '../models/Producto.js';
 import { requireAdmin } from '../middleware/auth.js';
 import { HttpError } from '../httpError.js';
-import { MAX_BYTES, PUBLIC_PREFIX, removeImages, saveImage } from '../uploads.js';
+import { FILENAME_RE, MAX_BYTES, PUBLIC_PREFIX, removeImages, saveImage } from '../uploads.js';
 
 const router = Router();
 
@@ -28,7 +28,7 @@ router.post(
 // Si algún producto la usa, no se borra.
 router.delete('/:archivo', requireAdmin, async (req, res) => {
   const { archivo } = req.params;
-  if (!/^[0-9a-f-]{36}\.(jpg|png|webp)$/.test(archivo)) throw new HttpError(404, 'Imagen no encontrada');
+  if (!FILENAME_RE.test(archivo)) throw new HttpError(404, 'Imagen no encontrada');
   const url = PUBLIC_PREFIX + archivo;
   if (await Producto.exists({ imagenes: url })) throw new HttpError(409, 'La imagen la usa un producto');
   await removeImages([url]);

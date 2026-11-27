@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import AnnouncementBar from '../../components/AnnouncementBar.jsx';
 import Navbar from '../../components/Navbar.jsx';
 import HeroCarousel from '../../components/HeroCarousel.jsx';
 import CategoryShowcase from '../../components/CategoryShowcase.jsx';
@@ -29,7 +28,6 @@ export default function StorePage() {
 
   return (
     <>
-      <AnnouncementBar />
       <Navbar />
       <main>
         {status === 'ready' ? (

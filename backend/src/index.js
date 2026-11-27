@@ -8,7 +8,7 @@ import productosRoutes from './routes/productos.js';
 import categoriasRoutes from './routes/categorias.js';
 import pedidosRoutes from './routes/pedidos.js';
 import uploadsRoutes from './routes/uploads.js';
-import { MAX_BYTES, UPLOAD_DIR } from './uploads.js';
+import { FILENAME_RE, MAX_BYTES, contentTypeOf, findImage, openImage } from './uploads.js';
 
 if (!process.env.JWT_SECRET) {
   console.error('Falta JWT_SECRET en backend/.env');
@@ -19,15 +19,26 @@ const app = express();
 app.use(cors({ origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',') }));
 app.use(express.json({ limit: '100kb' }));
 
-// Imágenes subidas desde el panel. nosniff: el navegador no intenta interpretarlas como otra cosa
-app.use(
-  '/uploads',
-  express.static(UPLOAD_DIR, {
-    maxAge: '30d',
-    immutable: true,
-    setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff'),
-  })
-);
+// Imágenes subidas desde el panel, leídas de MongoDB (GridFS). El nombre es un UUID que no se
+// reutiliza, así que se pueden cachear sin límite. nosniff: el navegador no las interpreta como otra cosa
+app.get('/uploads/:archivo', async (req, res) => {
+  const { archivo } = req.params;
+  const file = FILENAME_RE.test(archivo) ? await findImage(archivo) : null;
+  if (!file) return res.status(404).end();
+
+  res.set({
+    'Content-Type': contentTypeOf(file),
+    'Content-Length': String(file.length),
+    'Cache-Control': 'public, max-age=2592000, immutable',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  const stream = openImage(file);
+  stream.once('error', (err) => {
+    console.warn(`No se pudo leer ${archivo}:`, err.message);
+    res.destroy(err);
+  });
+  stream.pipe(res);
+});
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, db: mongoose.connection.readyState === 1 }));
 app.use('/api/auth', authRoutes);
